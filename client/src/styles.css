@@ -1,0 +1,58 @@
+/* F1-themed palette: Ferrari red, dark greys, thin lines */
+:root{
+  --f1-red:#e10600;
+  --bg:#0f0f10;
+  --panel:#161618;
+  --text:#eaeaea;
+  --muted:#9aa0a6;
+  --line:#2a2a2d;
+}
+
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--text); font-family: Inter, system-ui, Arial, sans-serif; }
+a, button{ cursor:pointer; }
+
+.site{ min-height:100vh; display:flex; flex-direction:column; }
+.container{ flex:1; padding:16px; }
+
+.nav.f1{ display:flex; align-items:center; gap:16px; padding:10px 16px; background:#111; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:10; }
+.nav .brand{ font-weight:800; letter-spacing:0.5px; color:var(--f1-red); }
+.nav .links button{ background:none; border:none; color:var(--text); margin-right:8px; padding:8px 10px; border-bottom:2px solid transparent; }
+.nav .links button.active, .nav .links button:hover{ border-bottom-color:var(--f1-red); color:#fff; }
+.nav .auth .user{ margin-right:8px; color:var(--muted); }
+
+.footer.f1{ text-align:center; padding:10px; border-top:1px solid var(--line); background:#111; color:var(--muted); }
+
+.page{ max-width:1100px; margin:0 auto; }
+.hero.f1{ padding:28px; background:linear-gradient(135deg, #1a1a1b 0%, #0f0f10 100%); border:1px solid var(--line); border-radius:16px; }
+.hero .title{ font-size:28px; font-weight:800; color:#fff; }
+.hero .subtitle{ color:var(--muted); margin-top:8px; }
+
+.cards{ display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-top:16px; }
+.card{ background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px; }
+.event{ font-size:20px; font-weight:700; }
+.meta{ color:var(--muted); }
+
+.car-slide{ margin-top:10px; animation: slide 2.8s ease-in-out infinite; display:inline-block; }
+@keyframes slide { 0%{transform:translateX(0)} 50%{transform:translateX(24px)} 100%{transform:translateX(0)} }
+
+/* Polls */
+.pools-wrap{ display:flex; gap:16px; }
+.left{ width:40%; }
+.right{ flex:1; }
+.poll-item{ padding:12px; border-bottom:1px dashed var(--line); cursor:pointer; }
+.opts{ margin-top:6px; display:flex; gap:6px; flex-wrap:wrap; }
+.opt{ background:#1d1d1f; padding:4px 6px; border-radius:4px; font-size:12px; color:var(--muted); }
+.messages{ height:280px; overflow:auto; border:1px solid var(--line); padding:8px; background:#0c0c0d; border-radius:8px; }
+.msg{ padding:6px; border-bottom:1px solid #141416; }
+.msg.system{ font-style:italic; color:var(--muted); }
+.send{ display:flex; gap:8px; margin-top:8px; }
+input{ background:#0c0c0d; border:1px solid var(--line); border-radius:8px; padding:8px; color:#fff; }
+.btn.f1{ background:var(--f1-red); border:none; padding:8px 12px; border-radius:10px; color:#fff; font-weight:700; }
+.link{ background:none; border:none; color:var(--f1-red); text-decoration:underline; }
+
+.driver{ display:flex; align-items:center; gap:8px; padding:6px 0; }
+.swatch{ display:inline-block; width:12px; height:12px; border-radius:2px; border:1px solid #000; }
+
+.error{ color:#ff6b6b; margin:8px 0; }
+.note{ color:var(--muted); margin-top:8px; font-size:12px; }
